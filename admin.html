@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rongin Motion · অ্যাডমিন প্যানেল</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#07130d;--card:#0e2017;--ink:#f5edd8;--green:#1f9d6b;--gold:#e3b341;--red:#d6455a;--line:#2a4a38;--mist:#12291d;--mu:#b9c6b4}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:.45rem .9rem;background:var(--green);color:#fff;font-weight:600}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+button.red{background:var(--red)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;border-bottom:1.5px solid var(--ink);gap:.5rem;flex-wrap:wrap}
+header b{font-size:1.1rem;color:var(--gold);display:flex;align-items:center;gap:.55rem}
+header b img{width:36px;height:36px;border-radius:9px;object-fit:cover}
+.tabs{display:flex;gap:.4rem;padding:.7rem 1rem;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tabs button{background:var(--mist);color:var(--ink);white-space:nowrap}
+.tabs button.on{background:var(--gold);color:#241a00}
+main{padding:1rem;max-width:1000px;margin:auto}
+.gate{max-width:420px;margin:20vh auto;text-align:center;padding:1rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.7rem;margin-bottom:1rem}
+.kpi{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:.8rem}
+.kpi small{color:var(--mu)}.kpi div{font-size:1.7rem;font-weight:700}
+.tbl{overflow-x:auto;background:var(--card);border:1.5px solid var(--line);border-radius:12px;margin-bottom:1rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:.5rem .7rem;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:var(--mist)}
+h3{margin:1rem 0 .4rem}
+.bars{display:flex;align-items:flex-end;gap:.5rem;height:120px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:.8rem .8rem 0}
+.bars div{flex:1;background:var(--green);border-radius:6px 6px 0 0;position:relative;min-height:2px}
+.bars span{position:absolute;top:-1.3rem;left:0;right:0;text-align:center;font-size:.75rem}
+.bars em{position:absolute;bottom:-1.2rem;left:0;right:0;text-align:center;font-size:.7rem;font-style:normal;color:var(--mu)}
+.bwrap{padding-bottom:1.4rem}
+label{display:block;font-weight:600;margin-top:.6rem;font-size:.9rem}
+input,select,textarea{width:100%;padding:.5rem;border:1.5px solid var(--line);border-radius:8px;font:inherit;margin-top:.2rem;background:var(--paper);color:var(--ink)}
+textarea{min-height:90px}
+dialog{border:1px solid var(--line);border-radius:14px;padding:1.1rem;width:min(560px,95vw);max-height:92vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(2,8,5,.78)}
+.row{display:flex;gap:.5rem;margin-top:1rem;justify-content:flex-end}
+.st{padding:.1rem .6rem;border-radius:99px;font-size:.8rem;font-weight:600}
+.st.pending{background:#f2d492;color:#241a00}.st.approved{background:#9fe3c0;color:#06281a}.st.rejected{background:#f3a7b3;color:#3a0a12}
+</style>
+</head>
+<body>
+<div id="gate" class="gate"><img src="logo.png" alt="Rongin Motion লোগো" style="width:96px;height:96px;border-radius:20px;object-fit:cover;margin-bottom:1rem"><h2>Rongin Motion · অ্যাডমিন প্যানেল</h2><p style="margin:.6rem 0 1rem">শুধু foysalahamad102@gmail.com দিয়ে প্রবেশ করা যাবে।</p><button id="login">গুগল দিয়ে লগইন</button><p id="msg" style="color:var(--red);margin-top:1rem"></p></div>
+
+<div id="app" hidden>
+<header><b><img src="logo.png" alt="">Rongin Motion · অ্যাডমিন</b><span><span id="who"></span> <button class="ghost" id="out">লগআউট</button> <a href="index.html"><button class="ghost">সাইট দেখুন</button></a></span></header>
+<div class="tabs" id="tabs">
+  <button data-t="dash" class="on">ড্যাশবোর্ড</button><button data-t="prod">পণ্য</button><button data-t="ord">অর্ডার</button>
+  <button data-t="usr">ইউজার</button><button data-t="ana">ভিজিট ও ক্লিক</button><button data-t="set">সেটিংস</button>
+</div>
+<main id="main"></main>
+</div>
+<dialog id="dlg"></dialog>
+
+<script type="module">
+import {auth,db,ADMIN_EMAIL,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged,
+ collection,doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,addDoc,query,orderBy,limit} from './firebase-config.js';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bn=n=>Number(n||0).toLocaleString('bn-BD');
+const dt=t=>t?new Date(t).toLocaleString('bn-BD',{dateStyle:'medium',timeStyle:'short'}):'-';
+let P=[],O=[],U=[],E=[],tab='dash';
+
+$('#login').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(()=>{});
+$('#out').onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async u=>{
+  if(!u){$('#gate').hidden=false;$('#app').hidden=true;return}
+  if(u.email!==ADMIN_EMAIL){$('#msg').textContent=u.email+' অ্যাডমিন নয়। সঠিক জিমেইল দিয়ে লগইন করুন।';await signOut(auth);return}
+  $('#gate').hidden=true;$('#app').hidden=false;$('#who').textContent=u.email;$('#msg').textContent='';
+  await load();show();
+});
+async function load(){
+  const g=async(q)=>(await getDocs(q)).docs.map(d=>({id:d.id,...d.data()}));
+  [P,O,U,E]=await Promise.all([
+    g(collection(db,'products')),
+    g(query(collection(db,'orders'),orderBy('ts','desc'))),
+    g(collection(db,'users')),
+    g(query(collection(db,'events'),orderBy('ts','desc'),limit(5000)))
+  ]);
+  P.sort((a,b)=>(a.order||0)-(b.order||0));
+}
+$('#tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;tab=t;
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));show()};
+const tbl=(h,rows)=>`<div class="tbl"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.join('')||`<tr><td colspan="${h.length}">কিছু নেই</td></tr>`}</table></div>`;
+const day0=()=>new Date().setHours(0,0,0,0);
+
+function show(){({dash,prod,ord,usr,ana,set})[tab]()}
+
+function dash(){
+  const pv=E.filter(e=>e.type==='pageview'),today=pv.filter(e=>e.ts>=day0());
+  const uniq=new Set(pv.map(e=>e.sid)).size,uniqT=new Set(today.map(e=>e.sid)).size;
+  const ap=O.filter(o=>o.status==='approved'),rev=ap.reduce((s,o)=>s+Number(o.price||0),0);
+  const pend=O.filter(o=>o.status==='pending').length;
+  const days=[...Array(7)].map((_,i)=>{const s=day0()-(6-i)*864e5;return{s,n:pv.filter(e=>e.ts>=s&&e.ts<s+864e5).length}});
+  const mx=Math.max(1,...days.map(d=>d.n));
+  $('#main').innerHTML=`<div class="kpis">
+   <div class="kpi"><small>আজকের ভিজিট</small><div>${bn(today.length)}</div></div>
+   <div class="kpi"><small>আজকের ইউনিক ভিজিটর</small><div>${bn(uniqT)}</div></div>
+   <div class="kpi"><small>মোট ভিজিট</small><div>${bn(pv.length)}</div></div>
+   <div class="kpi"><small>ইউনিক ভিজিটর</small><div>${bn(uniq)}</div></div>
+   <div class="kpi"><small>মোট ইউজার</small><div>${bn(U.length)}</div></div>
+   <div class="kpi"><small>যাচাইয়ের অপেক্ষায়</small><div>${bn(pend)}</div></div>
+   <div class="kpi"><small>কনফার্মড আয়</small><div>৳${bn(rev)}</div></div></div>
+   <h3>গত ৭ দিনের ভিজিট</h3><div class="bwrap"><div class="bars">${days.map(d=>`<div style="height:${d.n/mx*85}%"><span>${bn(d.n)}</span><em>${new Date(d.s).getDate()}</em></div>`).join('')}</div></div>`;
+}
+
+function prod(){
+  $('#main').innerHTML=`<button id="np">+ নতুন পণ্য</button><h3>সব পণ্য</h3>`+tbl(['নাম','ধরন','দাম','স্ট্যাটাস',''],
+   P.map(p=>`<tr><td>${esc(p.title)}</td><td>${p.type==='app'?'অ্যাপ':'কোর্স'}</td><td>৳${bn(p.price)}${p.oldPrice>p.price?' <s>'+bn(p.oldPrice)+'</s>':''}</td><td>${p.active?'চালু':'বন্ধ'}</td>
+   <td><button data-e="${esc(p.id)}">এডিট</button> <button class="red" data-d="${esc(p.id)}">মুছুন</button></td></tr>`));
+  $('#np').onclick=()=>editP();
+  $('#main').onclick=async e=>{
+    if(e.target.dataset.e)editP(P.find(p=>p.id===e.target.dataset.e));
+    if(e.target.dataset.d&&confirm('পণ্যটি মুছে ফেলবেন?')){await deleteDoc(doc(db,'products',e.target.dataset.d));await deleteDoc(doc(db,'secrets',e.target.dataset.d));await load();prod()}
+  };
+}
+async function editP(p={}){
+  let sec={};if(p.id){try{const s=await getDoc(doc(db,'secrets',p.id));if(s.exists())sec=s.data()}catch(e){}}
+  $('#dlg').innerHTML=`<h2>${p.id?'পণ্য এডিট':'নতুন পণ্য'}</h2>
+  <label>নাম<input id="f_title" value="${esc(p.title)}"></label>
+  <label>ধরন<select id="f_type"><option value="app" ${p.type==='app'?'selected':''}>অ্যাপ</option><option value="course" ${p.type==='course'?'selected':''}>রেকর্ড কোর্স</option></select></label>
+  <label>বর্তমান দাম (৳)<input id="f_price" type="number" value="${p.price??499}"></label>
+  <label>আগের দাম (ডিসকাউন্ট দেখাতে, ঐচ্ছিক)<input id="f_old" type="number" value="${p.oldPrice??''}"></label>
+  <label>ছবির লিংক (ঐচ্ছিক)<input id="f_img" value="${esc(p.image)}" placeholder="https://..."></label>
+  <label>বিবরণ<textarea id="f_desc">${esc(p.desc)}</textarea></label>
+  <label>ডাউনলোড/কোর্স লিংক (শুধু কনফার্মড ক্রেতা দেখবে)<input id="f_url" value="${esc(sec.url)}" placeholder="Google Drive / YouTube unlisted লিংক"></label>
+  <label>ক্রেতার জন্য নোট (ঐচ্ছিক)<input id="f_note" value="${esc(sec.note)}"></label>
+  <label>সাজানোর ক্রম (ছোট সংখ্যা আগে)<input id="f_order" type="number" value="${p.order??0}"></label>
+  <label><input type="checkbox" id="f_act" style="width:auto" ${p.active!==false?'checked':''}> সাইটে দেখান</label>
+  <div class="row"><button class="ghost" id="c">বাতিল</button><button id="s">সেভ</button></div>`;
+  $('#dlg').showModal();$('#c').onclick=()=>$('#dlg').close();
+  $('#s').onclick=async()=>{
+    const data={title:$('#f_title').value.trim(),type:$('#f_type').value,price:Number($('#f_price').value),oldPrice:Number($('#f_old').value)||0,
+      image:$('#f_img').value.trim(),desc:$('#f_desc').value.trim(),order:Number($('#f_order').value)||0,active:$('#f_act').checked};
+    if(!data.title||!(data.price>=0)){alert('নাম ও দাম দিন');return}
+    const ref=p.id?doc(db,'products',p.id):doc(collection(db,'products'));
+    await setDoc(ref,data,{merge:true});
+    await setDoc(doc(db,'secrets',ref.id),{url:$('#f_url').value.trim(),note:$('#f_note').value.trim()});
+    $('#dlg').close();await load();prod();
+  };
+}
+
+function ord(){
+  $('#main').innerHTML=tbl(['সময়','পণ্য','ক্রেতা','দাম','মাধ্যম','নম্বর','TrxID','স্ট্যাটাস',''],
+   O.map(o=>`<tr><td>${dt(o.ts)}</td><td>${esc(o.title)}</td><td>${esc(o.email)}</td><td>৳${bn(o.price)}</td><td>${esc(o.method)}</td><td>${esc(o.sender)}</td><td>${esc(o.trx)}</td>
+   <td><span class="st ${['pending','approved','rejected'].includes(o.status)?o.status:'pending'}">${{pending:'অপেক্ষায়',approved:'কনফার্মড',rejected:'বাতিল'}[o.status]}</span></td>
+   <td>${o.status!=='approved'?`<button data-a="${esc(o.id)}">Approve</button> `:''}${o.status!=='rejected'?`<button class="red" data-r="${esc(o.id)}">Reject</button>`:''}</td></tr>`));
+  $('#main').onclick=async e=>{
+    const a=e.target.dataset.a,r=e.target.dataset.r;if(!a&&!r)return;
+    await updateDoc(doc(db,'orders',a||r),{status:a?'approved':'rejected',decidedAt:Date.now()});await load();ord();
+  };
+}
+
+function usr(){
+  const vis={};E.forEach(e=>{if(e.uid)vis[e.uid]=(vis[e.uid]||0)+(e.type==='pageview'?1:0)});
+  $('#main').innerHTML=tbl(['নাম','ইমেইল','শেষ লগইন','ভিজিট','অর্ডার','কেনা'],
+   U.sort((a,b)=>(b.lastLogin||0)-(a.lastLogin||0)).map(u=>{const os=O.filter(o=>o.uid===u.uid);
+   return `<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${dt(u.lastLogin)}</td><td>${bn(vis[u.uid])}</td><td>${bn(os.length)}</td><td>${bn(os.filter(o=>o.status==='approved').length)}</td></tr>`}));
+}
+
+function ana(){
+  const by={};E.forEach(e=>{if(!e.pid)return;const x=by[e.pid]||(by[e.pid]={t:e.title,view:0,buy:0,order:0});x[e.type]++;});
+  const ev=Object.values(by).sort((a,b)=>b.view-a.view);
+  const per={};E.forEach(e=>{const k=e.email||'অতিথি ('+String(e.sid).slice(0,6)+')';const x=per[k]||(per[k]={pv:0,cl:0,last:0});
+    if(e.type==='pageview')x.pv++;else x.cl++;x.last=Math.max(x.last,e.ts)});
+  const pv=Object.entries(per).sort((a,b)=>b[1].pv-a[1].pv).slice(0,50);
+  const labels={pageview:'সাইটে ঢুকেছে',view:'পণ্য দেখেছে',buy:'কিনতে চেপেছে',order:'অর্ডার দিয়েছে'};
+  $('#main').innerHTML=`<h3>কোন পণ্যে কতবার ক্লিক</h3>`+tbl(['পণ্য','দেখেছে','কিনতে চেপেছে','অর্ডার'],ev.map(x=>`<tr><td>${esc(x.t)}</td><td>${bn(x.view)}</td><td>${bn(x.buy)}</td><td>${bn(x.order)}</td></tr>`))+
+  `<h3>কে কতবার এসেছে (শীর্ষ ৫০)</h3>`+tbl(['ইউজার','ভিজিট','ক্লিক','শেষ কার্যক্রম'],pv.map(([k,x])=>`<tr><td>${esc(k)}</td><td>${bn(x.pv)}</td><td>${bn(x.cl)}</td><td>${dt(x.last)}</td></tr>`))+
+  `<h3>সাম্প্রতিক কার্যক্রম</h3>`+tbl(['সময়','ইউজার','কাজ','পণ্য'],E.slice(0,60).map(e=>`<tr><td>${dt(e.ts)}</td><td>${esc(e.email||'অতিথি')}</td><td>${labels[e.type]||e.type}</td><td>${esc(e.title||'')}</td></tr>`));
+}
+
+async function set(){
+  let s={siteName:'Rongin Motion',email:'foysalahamad102@gmail.com',facebook:'https://www.facebook.com/rongin.motion',bkash:'01300448147'};try{const d=await getDoc(doc(db,'settings','site'));if(d.exists()){const x=d.data();Object.keys(x).forEach(k=>{if(x[k]!==''&&x[k]!=null)s[k]=x[k]})}}catch(e){}
+  const f=(k,l,ph='')=>`<label>${l}<input id="s_${k}" value="${esc(s[k])}" placeholder="${ph}"></label>`;
+  $('#main').innerHTML=`<h3>সাইট সেটিংস</h3>${f('siteName','সাইটের নাম')}${f('heroTitle','প্রথম পাতার বড় শিরোনাম')}${f('heroSub','শিরোনামের নিচের লেখা')}
+  ${f('notice','উপরের অফার/বিজ্ঞপ্তি বার (ফাঁকা রাখলে দেখাবে না)','যেমন: ঈদ অফার, সব কোর্সে ৩০% ছাড়!')}
+  ${f('badge','হিরোর ছোট ব্যাজ','নতুন')}${f('chips','হিরোর টিক-চিহ্নের লেখা (কমা দিয়ে আলাদা)','Lifetime license, ২৪ ঘণ্টায় ডেলিভারি')}${f('facebook','Facebook পেজের লিংক (ঐচ্ছিক)','https://facebook.com/...')}
+  <label>প্রশ্নোত্তর (প্রতি লাইনে একটা: প্রশ্ন|উত্তর)<textarea id="s_faq">${esc(s.faq)}</textarea></label>
+  ${f('email','যোগাযোগের ইমেইল','foysalahamad102@gmail.com')}${f('bkash','বিকাশ নম্বর','01300448147')}${f('whatsapp','WhatsApp নম্বর (ঐচ্ছিক)','থাকলে বসান')}${f('nagad','নগদ নম্বর (ঐচ্ছিক)','থাকলে বসান')}${f('rocket','রকেট নম্বর (ঐচ্ছিক)','থাকলে বসান')}
+  <div class="row"><button id="ss">সেভ করুন</button></div>`;
+  $('#ss').onclick=async()=>{const o={};['siteName','heroTitle','heroSub','notice','badge','chips','facebook','faq','email','whatsapp','bkash','nagad','rocket'].forEach(k=>o[k]=$('#s_'+k).value.trim());
+    await setDoc(doc(db,'settings','site'),o);alert('সেভ হয়েছে')};
+}
+</script>
+</body>
+</html>
