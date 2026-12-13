@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06110c">
+<meta name="description" content="Rongin Motion — রঙিন মোশন: বাংলায় কার্টুন ভিডিও বানানোর অ্যাপ, ৳১০০০ থেকে ৫০% ছাড়ে মাত্র ৳৪৯৯।">
+<title>Rongin Motion | রঙিন মোশন</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06110c;--sf:#0c1d15;--sf2:#12291d;--line:#234434;--tx:#f5edd8;--mu:#b9c6b4;--ac:#1f9d6b;--gold:#e3b341;--red:#ff6b7a;--ok:#3ddc97}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.65;font-size:16px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:.65rem 1.2rem;background:var(--ac);color:#fff;font-weight:600}
+button.ghost{background:transparent;border:1.5px solid var(--line);color:var(--tx)}
+button.gold{background:var(--gold);color:#241a00}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{position:sticky;top:0;z-index:10;background:rgba(6,17,12,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:1rem;padding:.7rem 1.2rem}
+.logo{font-weight:700;font-size:1.2rem;white-space:nowrap;display:flex;align-items:center;gap:.55rem;color:var(--gold)}
+.logo img{width:38px;height:38px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
+#menu{display:flex;gap:1.1rem;overflow-x:auto;flex:1;scrollbar-width:none}
+#menu a{white-space:nowrap;color:var(--mu);font-size:.95rem;cursor:pointer}
+#menu a:hover{color:var(--tx)}
+.hr{display:flex;gap:.5rem;align-items:center}
+.hr button{padding:.45rem .9rem;font-size:.9rem}
+.notice{background:var(--gold);color:#241a00;text-align:center;padding:.35rem 1rem;font-weight:600;font-size:.92rem}
+section{padding:3.2rem 1.2rem;max-width:1040px;margin:auto}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding-top:3rem}
+.badge{display:inline-block;background:var(--sf2);border:1px solid var(--line);border-radius:99px;padding:.15rem .8rem;font-size:.85rem;color:var(--gold);font-weight:600}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.22;margin:.7rem 0;font-weight:700}
+.hero p{color:var(--mu);font-size:1.1rem;max-width:32em}
+.cta{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.3rem 0}
+.cta button{padding:.8rem 1.5rem;font-size:1.05rem}
+.chips{display:flex;gap:.5rem 1.2rem;flex-wrap:wrap;color:var(--mu);font-size:.92rem}
+.chips span:before{content:"✓ ";color:var(--ok)}
+.shot{background:radial-gradient(circle at 50% 35%,#1d3d2b,var(--sf) 70%);border:1px solid var(--line);border-radius:16px;overflow:hidden;aspect-ratio:16/11;display:grid;place-items:center;font-size:4rem}
+.shot .brandLogo{width:min(72%,340px);height:auto;object-fit:contain;border-radius:24px}
+.shot img{width:100%;height:100%;object-fit:cover}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:.3rem}
+.sub{color:var(--mu);margin-bottom:1.5rem}
+.tabs{display:flex;gap:.5rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.tabs button{background:var(--sf);color:var(--mu);border:1px solid var(--line)}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card .im{aspect-ratio:16/10;background:var(--sf2);display:grid;place-items:center;font-size:3rem}
+.card .im img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:1rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.tag{color:var(--gold);font-size:.85rem;font-weight:600}
+.price{font-size:1.5rem;font-weight:700;color:var(--gold)}
+.price s{font-size:1rem;color:var(--mu);font-weight:400;margin-left:.5rem}
+.card button{margin-top:auto}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.step{background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:1.1rem}
+.step i{font-style:normal;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--ac);font-weight:700;margin-bottom:.5rem}
+.pay{display:flex;gap:.5rem;margin-top:1.2rem;flex-wrap:wrap}
+.pay span{padding:.2rem .9rem;border-radius:99px;font-weight:600;font-size:.9rem;color:#fff}
+.bk{background:#E2136E}.ng{background:#F6921E}.rk{background:#8C3494}
+details{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin-bottom:.6rem}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mu);margin-top:.5rem}
+footer{border-top:1px solid var(--line);padding:2rem 1.2rem;text-align:center;color:var(--mu);font-size:.92rem}
+footer a{color:var(--tx);margin:0 .6rem;text-decoration:underline}
+.wa{position:fixed;right:1rem;bottom:1rem;background:#25D366;color:#04210f;font-weight:700;padding:.7rem 1.1rem;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.4);z-index:9}
+dialog{border:1px solid var(--line);border-radius:18px;padding:1.3rem;width:min(520px,94vw);max-height:92vh;background:var(--sf);color:var(--tx)}
+dialog::backdrop{background:rgba(2,8,5,.78)}
+dialog h2{font-size:1.35rem}
+dialog ul{margin:.6rem 0 .6rem 1.1rem;color:var(--mu)}
+label{display:block;font-weight:600;margin-top:.7rem;font-size:.92rem}
+input,select{width:100%;padding:.65rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;margin-top:.2rem;background:var(--bg);color:var(--tx)}
+.row{display:flex;gap:.5rem;margin-top:1rem;justify-content:flex-end}
+.box{background:var(--sf2);border-radius:12px;padding:.9rem;margin:.6rem 0}
+.box b{color:var(--gold)}
+.st{display:inline-block;padding:.1rem .6rem;border-radius:99px;font-size:.8rem;font-weight:600;color:#071}
+.st.pending{background:var(--gold)}.st.approved{background:var(--ok)}.st.rejected{background:var(--red);color:#fff}
+.ord{border-bottom:1px solid var(--line);padding:.7rem 0}
+.empty{padding:2rem;text-align:center;color:var(--mu)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}#menu{display:none}header{justify-content:space-between}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* design-upgrade */
+.hero{position:relative}
+.hero:before{content:"";position:absolute;inset:-40px -20px auto auto;width:340px;height:340px;background:radial-gradient(circle,rgba(227,179,65,.18),transparent 65%);pointer-events:none}
+.phone{width:min(270px,78vw);aspect-ratio:9/18.5;background:#04100a;border:3px solid #2c5741;border-radius:34px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 6px rgba(227,179,65,.08);display:flex;flex-direction:column;gap:10px;text-align:left}
+.phone .notch{width:84px;height:18px;background:#000;border-radius:99px;margin:0 auto}
+.phone .scr{background:linear-gradient(160deg,#123524,#081a11);border:1px solid var(--line);border-radius:20px;padding:14px;flex:1;overflow:hidden}
+.phone img{width:64px;height:64px;border-radius:16px;object-fit:cover}
+.phone h3{font-size:1.05rem;line-height:1.35;margin:.5rem 0}
+.phone .bar{height:9px;border-radius:99px;background:linear-gradient(90deg,var(--ac),var(--gold));margin:.45rem 0;animation:grow 2.6s ease-in-out infinite alternate}
+.phone .bar.b2{width:72%;animation-delay:.4s}.phone .bar.b3{width:48%;animation-delay:.8s}
+@keyframes grow{from{transform:scaleX(.72);transform-origin:left}to{transform:scaleX(1);transform-origin:left}}
+.phone .pill{display:inline-block;background:var(--gold);color:#241a00;font-weight:700;border-radius:99px;padding:.1rem .7rem;font-size:.82rem}
+.appsTabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.appsTabs button{background:var(--sf);color:var(--mu);border:1px solid var(--line)}
+.appsTabs button.on{background:var(--gold);color:#241a00;border-color:var(--gold)}
+.appPanel{background:linear-gradient(145deg,var(--sf2),var(--sf));border:1px solid var(--line);border-radius:18px;padding:1.4rem}
+.appPanel ul{margin:.7rem 0 0 1.1rem;color:var(--mu)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.bento .b{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:1.1rem}
+.bento .b.big{grid-column:span 2;background:linear-gradient(145deg,#173d2a,var(--sf))}
+.bento .ic{font-size:1.7rem}.bento p{color:var(--mu);font-size:.94rem}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.9rem}
+.gal .g{border-radius:16px;padding:1rem;min-height:130px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line);font-weight:700}
+.gal small{color:var(--mu);font-weight:400}
+.priceCard{max-width:560px;margin:auto;text-align:center;background:linear-gradient(160deg,#173d2a,var(--sf));border:2px solid var(--gold);border-radius:22px;padding:2rem 1.4rem;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.priceCard .amt{font-size:3.2rem;font-weight:700;color:var(--gold);line-height:1.1}
+.priceCard ul{text-align:left;margin:1rem auto;max-width:380px;color:var(--mu)}
+dialog{box-shadow:0 24px 70px rgba(0,0,0,.6)}
+dialog .box{border:1px dashed var(--gold)}
+@media(max-width:760px){.bento{grid-template-columns:1fr 1fr}.bento .b.big{grid-column:span 2}.phone{margin:auto}}
+@media (prefers-reduced-motion:reduce){.phone .bar{animation:none}}
+
+/* screenshots */
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.shots figure{margin:0;background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:.6rem;text-align:center}
+.shots button{all:unset;cursor:zoom-in;display:block;width:100%}
+.shots button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:12px}
+.shots img{width:100%;aspect-ratio:585/1266;object-fit:cover;object-position:top;border-radius:12px;display:block}
+.shots figcaption{color:var(--mu);font-size:.9rem;padding:.55rem .2rem .2rem}
+#dShot{border:1px solid var(--line);border-radius:18px;background:#04100a;padding:.6rem;max-width:min(94vw,460px)}
+#dShot::backdrop{background:rgba(0,0,0,.78)}
+#dShot img{width:100%;max-height:86vh;object-fit:contain;border-radius:12px;display:block}
+#dShot .x{width:100%;margin-top:.6rem}
+@media(max-width:760px){.shots{grid-template-columns:1fr 1fr;gap:.7rem}}
+
+/* order-form redesign */
+.offBadge{display:inline-block;background:linear-gradient(135deg,#ffcf5c,var(--gold));color:#241a00;font-weight:700;border-radius:99px;padding:.12rem .75rem;font-size:.85rem;box-shadow:0 6px 18px rgba(227,179,65,.35);vertical-align:middle}
+.oldPrice{color:var(--mu);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;font-weight:600}
+.priceLine{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.heroShotWrap{position:relative}
+.floatOff{position:absolute;top:8px;right:8px;z-index:2;pointer-events:none;background:linear-gradient(135deg,#ffcf5c,var(--gold));color:#241a00;font-weight:700;font-size:.72rem;border-radius:10px;padding:.22rem .5rem;text-align:center;line-height:1.2;box-shadow:0 8px 20px rgba(0,0,0,.4);transform:rotate(2deg)}
+.floatOff s{display:block;font-size:.68rem;color:#6b4d00}
+.phone .scr.shotScr{padding:0;position:relative;background:#04100a}
+.phone .phoneShot{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:20px;display:block}
+.phone .shotPill{position:absolute;left:12px;bottom:12px;background:rgba(4,16,10,.86);border:1px solid var(--gold);color:var(--gold);font-weight:700;border-radius:99px;padding:.2rem .75rem;font-size:.85rem}
+.bento .b,.card,.shots figure,.step{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.bento .b:hover,.card:hover,.shots figure:hover,.step:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 16px 38px rgba(0,0,0,.35)}
+.priceCard{position:relative;overflow:hidden}
+.priceCard:before{content:"৫০% ছাড়";position:absolute;top:18px;right:-42px;transform:rotate(35deg);background:var(--gold);color:#241a00;font-weight:700;padding:.25rem 3rem}
+.priceCard .amtRow{display:flex;justify-content:center;align-items:center;gap:.8rem;flex-wrap:wrap;margin:.4rem 0}
+.priceCard .oldPrice{font-size:1.6rem}
+#dPay{width:min(620px,96vw);padding:0;overflow:hidden;background:linear-gradient(165deg,#143626,var(--sf) 55%)}
+.orderHead{padding:1.3rem 1.3rem .4rem;text-align:center}
+.orderHead img{width:58px;height:58px;border-radius:16px;object-fit:cover;border:1px solid var(--gold)}
+.orderHead p{color:var(--mu)}
+.orderPrice{display:flex;justify-content:center;align-items:center;gap:.7rem;flex-wrap:wrap;margin:.7rem 0}
+.orderPrice .now{font-size:2.2rem;font-weight:700;color:var(--gold);line-height:1}
+.orderBody{padding:.4rem 1.3rem 1.3rem}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 .9rem}
+.formGrid .full{grid-column:1/-1}
+textarea{width:100%;padding:.65rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;margin-top:.2rem;background:var(--bg);color:var(--tx);resize:vertical}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.35rem}
+.methods label{margin:0;cursor:pointer}
+.methods input{position:absolute;opacity:0;pointer-events:none}
+.methods span{display:block;text-align:center;padding:.65rem .3rem;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:700;color:var(--mu)}
+.methods input:checked+span{color:#fff;transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.methods input[value="বিকাশ"]:checked+span{background:#E2136E;border-color:#ff7aa8}
+.methods input[value="নগদ"]:checked+span{background:#F6921E;border-color:#ffc07a}
+.methods input[value="রকেট"]:checked+span{background:#8C3494;border-color:#cf8ad6}
+.methods input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.payBox{text-align:center;background:rgba(227,179,65,.1);border:1.5px dashed var(--gold);border-radius:16px;padding:1rem;margin:.9rem 0}
+.payBox .num{font-size:1.65rem;font-weight:700;letter-spacing:.06em;color:var(--gold);direction:ltr}
+.payBox p{color:var(--mu);font-size:.92rem}
+.loginBox{background:rgba(31,157,107,.14);border:1px solid var(--ac);border-radius:14px;padding:.85rem 1rem;margin:.9rem 0;color:var(--tx)}
+.loginBox button{margin-top:.55rem;width:100%}
+.deskGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}
+.deskCard{background:linear-gradient(160deg,var(--sf2),var(--sf));border:1px solid var(--line);border-radius:16px;padding:1.3rem;text-align:center}
+.deskCard .ic{font-size:2.4rem}
+.deskCard p{color:var(--mu);margin:.4rem 0 .9rem}
+.dlBtn{display:inline-block;background:var(--gold);color:#241a00;font-weight:800;text-decoration:none;padding:.7rem 1.3rem;border-radius:12px}
+.trxBox{background:rgba(31,157,107,.12);border:1.5px solid var(--ac);border-radius:16px;padding:1rem;margin:.9rem 0}
+.trxBox label{margin-top:0;font-weight:700}
+.trxBox input{font-size:1.05rem;letter-spacing:.04em}
+.payStep{font-weight:800;margin:.9rem 0 .2rem}
+#dPay .row button{flex:1;padding:.85rem}
+@media(max-width:560px){.formGrid{grid-template-columns:1fr}.orderHead,.orderBody{padding-left:1rem;padding-right:1rem}.payBox .num{font-size:1.4rem}}
+@media (prefers-reduced-motion:reduce){.bento .b,.card,.shots figure,.step{transition:none}}
+/* features-detail */
+.featStrip{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
+.featStrip span{background:var(--sf2);border:1px solid var(--line);border-radius:99px;padding:.3rem .75rem;font-size:.88rem;color:var(--tx)}
+.featStrip b{color:var(--gold)}
+.bento h3{margin:.35rem 0 .25rem}
+.shots figcaption small{display:block;color:var(--mu);font-size:.82rem;margin-top:.15rem;line-height:1.45}
+/* header-fix: বাটন এক লাইনে, মোবাইলে ফিট */
+header{gap:.6rem}
+.logo{min-width:0;flex-shrink:1}
+.logo span{overflow:hidden;text-overflow:ellipsis}
+.hr{flex-shrink:0;flex-wrap:nowrap}
+.hr button{white-space:nowrap}
+@media(max-width:760px){
+  header{padding:.55rem .7rem;gap:.45rem}
+  .logo{font-size:1rem;gap:.4rem}
+  .logo img{width:32px;height:32px;border-radius:8px;flex-shrink:0}
+  .hr{gap:.35rem}
+  .hr button{padding:.38rem .55rem;font-size:.82rem;border-radius:8px}
+}
+@media(max-width:380px){
+  .logo{font-size:.92rem}
+  .hr button{padding:.34rem .45rem;font-size:.78rem}
+}
+/* price-card: কাটা দাম ওপরে, লোগো ভেতরে */
+.priceCard .priceLogo{width:72px;height:72px;border-radius:18px;object-fit:cover;border:1.5px solid var(--gold);box-shadow:0 10px 28px rgba(0,0,0,.45);display:block;margin:0 auto .75rem}
+.priceCard .amtRow{flex-direction:column;align-items:center;gap:.1rem}
+.priceCard .oldPrice{font-size:1.15rem;text-align:center}
+.priceCard .amtMain{display:flex;justify-content:center;align-items:center;gap:.8rem;flex-wrap:wrap}
+.priceCard .offBadge{align-self:center}
+/* scroll-fix: পেজ ও অর্ডার ফর্ম দুটোই স্ক্রল হবে */
+html,body{overflow-y:auto;height:auto;min-height:100%}
+body{touch-action:pan-y}
+dialog{overflow-y:auto;overflow-x:hidden;max-height:92vh;max-height:92dvh;margin:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+dialog{inset:0;margin:auto;width:min(520px,94vw)}
+#dPay{overflow-y:auto;overflow-x:hidden}
+.wa{touch-action:manipulation}
+</style>
+</head>
+<body>
+<div class="notice" id="notice" hidden></div>
+<header>
+  <a class="logo" href="./"><img src="logo.png" alt="Rongin Motion লোগো"><span id="logo">Rongin Motion</span></a>
+  <nav id="menu"></nav>
+  <div class="hr">
+    <button class="ghost" id="myOrders" hidden>আমার কেনা পণ্য</button>
+    <a href="admin.html" id="adminLink" hidden><button class="gold">অ্যাডমিন</button></a>
+    <button id="loginBtn" class="ghost">লগইন</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="badge" id="badge">রঙিন মোশন অ্যাপ</span>
+    <h1 id="heroTitle">রঙিন মোশন — বাংলায় কার্টুন ভিডিও বানান নিজের ফোনেই</h1>
+    <p id="heroSub">গল্প, বিজ্ঞাপন আর শিক্ষামূলক ভিডিও বানানোর জন্য তৈরি।</p>
+    <div class="cta"><button class="gold" id="heroBuy">অর্ডার করুন · <s>৳১০০০</s> ৳৪৯৯</button><a href="#how"><button class="ghost">কীভাবে কিনবেন</button></a></div>
+    <div class="chips" id="chips"></div>
+    </div>
+  <div class="shot heroShotWrap" id="heroShot"><div class="phone" aria-label="রঙিন মোশন অ্যাপের প্রিভিউ"><div class="notch"></div><div class="scr shotScr"><img class="phoneShot" src="app-home-dark.jpg" alt="রঙিন মোশন অ্যাপের হোম স্ক্রিন"></div></div></div>
+</section>
+
+
+<section id="apps" hidden>
+  <h2>রঙিন মোশন অ্যাপ</h2><p class="sub">বাংলায় কার্টুন ভিডিও বানানোর অ্যাপ — <span class="oldPrice">৳১০০০</span> <b style="color:var(--gold)">৳৪৯৯</b> <span class="offBadge">৫০% ছাড়</span> এককালীন।</p>
+  <div class="appsTabs" id="appsTabs" hidden></div>
+  <div class="appPanel" id="appPanel"></div>
+</section>
+
+<section id="features">
+  <h2>যা যা পাবেন</h2><p class="sub">অ্যাপে যা যা পাবেন, সব এক জায়গায়।</p>
+  <div class="bento">
+    <div class="b big"><div class="ic">⚡</div><h3>JSON পেস্টে এক চাপে ভিডিও</h3><p>Claude-এর JSON কপি করে অ্যাপে পেস্ট করুন — এক চাপেই দৃশ্য, চরিত্র, লেখা আর অ্যানিমেশনসহ পুরো ভিডিও তৈরি। আলাদা এডিটিং শেখা লাগবে না।</p></div>
+    <div class="b"><div class="ic">✍️</div><h3>বিষয় লিখলে AI JSON</h3><p>শুধু বিষয় লিখুন, AI নিজে গল্পের JSON বানিয়ে দেবে — তারপর এক চাপে ভিডিও।</p></div>
+    <div class="b"><div class="ic">🎭</div><h3>২D কার্টুন চরিত্র</h3><p>মানুষের চরিত্র, হাঁটা-বলা-হাসির অ্যানিমেশন আর গ্রাম-শহর-মসজিদসহ নানা দৃশ্য।</p></div>
+    <div class="b big"><div class="ic">🎬</div><h3>৮৩ টেমপ্লেট</h3><p>ব্যবসা ও বিজ্ঞাপন, ইসলামিক, গল্প, উৎসবসহ ৮৩টা তৈরি টেমপ্লেট ও থিম ভিডিও — বেছে নিজের লেখা বসালেই ভিডিও, প্রম্পট কপি করে নতুনও বানানো যায়।</p></div>
+    <div class="b"><div class="ic">✨</div><h3>Look বাছুন</h3><p>এক চাপে ভিডিওর রং ও ডিজাইনের ধাঁচ বদলে ফেলুন — গাঢ়, উজ্জ্বল, পোস্টারসহ নানা Look।</p></div>
+    <div class="b"><div class="ic">🎙️</div><h3>AI ভয়েস + ভয়েস সিঙ্ক</h3><p>নিজের key যোগ করে চরিত্র অনুযায়ী বাংলা AI ভয়েস বানান, অথবা নিজের অডিও দিলে দৃশ্য কথার সঙ্গে মিলে যাবে।</p></div>
+    <div class="b"><div class="ic">📺</div><h3>HD MP4 এক্সপোর্ট</h3><p>তৈরি ভিডিও HD MP4 হিসেবে ফোনের গ্যালারিতে সেভ করুন — ফেসবুক, ইউটিউব, হোয়াটসঅ্যাপে দেওয়ার মতো।</p></div>
+    <div class="b"><div class="ic">📦</div><h3>Stock আইকন ও Background</h3><p>তৈরি আইকন আর Background বেছে দৃশ্য সাজান, নিজে আঁকতে হবে না।</p></div>
+    <div class="b"><div class="ic">💾</div><h3>প্রজেক্ট সেভ</h3><p>কাজ সেভ করে রাখুন, পরে আবার খুলে বদলে নতুন ভিডিও বানান।</p></div>
+    <div class="b"><div class="ic">🔑</div><h3>লাইসেন্স key</h3><p>কেনার পর যাচাই হলে ডাউনলোড/লিংক আনলক হবে, key দিয়ে অ্যাপ চালু হবে।</p></div>
+    <div class="b big"><div class="ic">📱</div><h3>ফোনেই সব</h3><p>কম্পিউটার ছাড়াই পুরো কাজ ফোনে — ভিডিও বানানো, ভয়েস, এক্সপোর্ট আর গ্যালারিতে সেভ, সব এক অ্যাপেই।</p></div>
+    <div class="b"><div class="ic">🎵</div><h3>মিউজিক ও সাউন্ড</h3><p>দৃশ্য অনুযায়ী ব্যাকগ্রাউন্ড মিউজিক আর সাউন্ড।</p></div>
+    <div class="b"><div class="ic">🇧🇩</div><h3>বাংলায় সাপোর্ট</h3><p>সমস্যা হলে ইমেইল বা ফেসবুক পেজে বাংলায় সাহায্য পাবেন।</p></div>
+  </div>
+</section>
+
+<section id="howvideo">
+  <h2>কীভাবে ভিডিও বানাবেন</h2><p class="sub">মাত্র চার ধাপ।</p>
+  <div class="steps">
+    <div class="step"><i>১</i><b>শুরু করুন</b><br><span style="color:var(--mu)">পছন্দমতো যেকোনো উপায়ে নতুন ভিডিও শুরু করুন।</span></div>
+    <div class="step"><i>২</i><b>সাজান</b><br><span style="color:var(--mu)">রং, লেখা আর শব্দ নিজের মতো করে নিন।</span></div>
+    <div class="step"><i>৩</i><b>দেখে নিন, বদলান</b><br><span style="color:var(--mu)">চালিয়ে দেখে দরকারমতো ঠিক করুন।</span></div>
+    <div class="step"><i>৪</i><b>সেভ করুন</b><br><span style="color:var(--mu)">তৈরি ভিডিও গ্যালারিতে রেখে শেয়ার করুন।</span></div>
+  </div>
+</section>
+
+<section id="screenshots">
+  <h2>অ্যাপের ভেতরটা দেখুন</h2><p class="sub">রঙিন মোশন অ্যাপের আসল স্ক্রিনশট — ছবিতে চাপ দিলে বড় দেখা যাবে।</p>
+  <div class="shots">
+    <figure><button type="button" data-shot="app-home.jpg" data-cap="হোম স্ক্রিন"><img src="app-home.jpg" alt="রঙিন মোশন অ্যাপের হোম স্ক্রিন" loading="lazy"></button><figcaption>হোম স্ক্রিন</figcaption></figure>
+    <figure><button type="button" data-shot="app-look.jpg" data-cap="Look বাছুন"><img src="app-look.jpg" alt="রঙিন মোশন অ্যাপের Look বাছার স্ক্রিন" loading="lazy"></button><figcaption>Look বাছুন</figcaption></figure>
+    <figure><button type="button" data-shot="app-templates.jpg" data-cap="৮৩ টেমপ্লেট"><img src="app-templates.jpg" alt="রঙিন মোশন অ্যাপের ৮৩ টেমপ্লেটের গ্যালারি" loading="lazy"></button><figcaption>৮৩ টেমপ্লেট</figcaption></figure>
+    <figure><button type="button" data-shot="app-template-open.jpg" data-cap="টেমপ্লেট খোলা"><img src="app-template-open.jpg" alt="রঙিন মোশন অ্যাপে টেমপ্লেট খোলার স্ক্রিন" loading="lazy"></button><figcaption>টেমপ্লেট খোলা</figcaption></figure>
+    <figure><button type="button" data-shot="app-splash.jpg" data-cap="স্প্ল্যাশ স্ক্রিন"><img src="app-splash.jpg" alt="রঙিন মোশন অ্যাপের স্প্ল্যাশ স্ক্রিন" loading="lazy"></button><figcaption>স্প্ল্যাশ স্ক্রিন</figcaption></figure>
+    <figure><button type="button" data-shot="app-home-dark.jpg" data-cap="ডার্ক হোম"><img src="app-home-dark.jpg" alt="রঙিন মোশন অ্যাপের ডার্ক হোম স্ক্রিন" loading="lazy"></button><figcaption>ডার্ক হোম</figcaption></figure>
+  </div>
+</section>
+<dialog id="dShot" aria-label="বড় স্ক্রিনশট"><img id="dShotImg" src="" alt=""><button class="ghost x" type="button" id="dShotClose">✕ বন্ধ করুন</button></dialog>
+
+<section id="gallery">
+  <h2>টেমপ্লেটের ঝলক</h2><p class="sub">রঙিন মোশনের টেমপ্লেটের ধরনগুলো।</p>
+  <div class="gal">
+    <div class="g" style="background:linear-gradient(150deg,#14532d,#06110c)">ব্যবসা ও বিজ্ঞাপন<small>দোকান, অফার, পণ্য</small></div>
+    <div class="g" style="background:linear-gradient(150deg,#713f12,#06110c)">ইসলামিক<small>নামাজ, জিকির, শিক্ষা</small></div>
+    <div class="g" style="background:linear-gradient(150deg,#134e4a,#06110c)">মজার কার্টুন<small>গল্প আর হাসির দৃশ্য</small></div>
+    <div class="g" style="background:linear-gradient(150deg,#581c87,#06110c)">আবেগের গল্প<small>পরিবার ও জীবনের গল্প</small></div>
+    <div class="g" style="background:linear-gradient(150deg,#7f1d1d,#06110c)">উৎসব ও দিবস<small>ঈদ ও বিশেষ দিন</small></div>
+    <div class="g" style="background:linear-gradient(150deg,#1e3a5f,#06110c)">থিম ভিডিও<small>রঙিন অ্যানিমেটেড ধাঁচ</small></div>
+  </div>
+</section>
+
+<section id="desktop">
+  <h2>PC, Mac ও Linux ভার্সন</h2><p class="sub">ফোনের পাশাপাশি কম্পিউটারেও রঙিন মোশন চলবে — একই অ্যাপ, আপডেট একসাথে সবগুলোতে যাবে। কেনার পর লাইসেন্স key দিয়েই চালু হবে।</p>
+  <div class="deskGrid">
+    <div class="deskCard"><div class="ic">🪟</div><h3>Windows (PC)</h3><p>Windows কম্পিউটারের জন্য ইনস্টলার (.exe / .msi)</p><p class="sub">কেনার পর লাইসেন্স যাচাই হলে ডাউনলোড পাবেন</p></div>
+    <div class="deskCard"><div class="ic">🍎</div><h3>Mac</h3><p>Intel ও Apple Silicon — দুটোতেই চলবে (.dmg)</p><p class="sub">কেনার পর লাইসেন্স যাচাই হলে ডাউনলোড পাবেন</p></div>
+    <div class="deskCard"><div class="ic">🐧</div><h3>Linux</h3><p>Ubuntu / Debian-এর জন্য (.deb / .AppImage)</p><p class="sub">কেনার পর লাইসেন্স যাচাই হলে ডাউনলোড পাবেন</p></div>
+  </div>
+  <p class="sub" style="margin-top:.8rem">কেনার পর লাইসেন্স যাচাই হলে আপনার সিস্টেমের ফাইলটি (windows / macos / ubuntu) ডাউনলোড পাবেন — সরাসরি ডাউনলোড নেই। Mac-এ প্রথমবার ডান-ক্লিক → Open, Windows-এ সতর্কবার্তা এলে "More info → Run anyway" চাপুন।</p>
+</section>
+
+<section id="pricing">
+  <h2 style="text-align:center">দাম</h2><p class="sub" style="text-align:center">এককালীন, মাসিক চার্জ নেই।</p>
+  <div class="priceCard">
+    <img class="priceLogo" src="logo.png" alt="Rongin Motion লোগো" loading="lazy">
+    <span class="badge">রঙিন মোশন</span>
+    <div class="amtRow"><span class="oldPrice">৳১০০০</span><div class="amtMain"><span class="amt">৳৪৯৯</span><span class="offBadge">৫০% ছাড়</span></div></div>
+    <ul><li>JSON পেস্টে এক চাপে কার্টুন ভিডিও</li><li>Android, Windows, Mac ও Linux — সব ভার্সন</li><li>৮৩ টেমপ্লেট, Look আর ২D চরিত্র</li><li>AI ভয়েস, ভয়েস সিঙ্ক ও HD MP4 এক্সপোর্ট</li><li>যাচাইয়ের পর ২৪ ঘণ্টার মধ্যে ডেলিভারি</li></ul>
+    <button class="gold" id="priceBuy" type="button">অর্ডার করুন</button>
+  </div>
+</section>
+
+<section id="products">
+  <h2>রঙিন মোশন কিনুন</h2><p class="sub">নিচের পণ্যে অর্ডার করুন।</p>
+  <div class="tabs" id="tabs"><button data-f="all" class="on">সব</button><button data-f="app">অ্যাপ</button><button data-f="course">রেকর্ড কোর্স</button></div>
+  <div class="grid" id="grid"><div class="empty">লোড হচ্ছে…</div></div>
+</section>
+
+<section id="how">
+  <h2>কেনার নিয়ম</h2><p class="sub">মাত্র তিন ধাপ।</p>
+  <div class="steps">
+    <div class="step"><i>১</i><b>পেমেন্ট করুন</b><br><span style="color:var(--mu)">"অর্ডার করুন" চাপলেই ফর্ম খুলবে — সেখানে বিকাশ/নগদ/রকেটের নম্বর পাবেন। সেন্ড মানি করুন।</span></div>
+    <div class="step"><i>২</i><b>ফর্ম পূরণ করুন</b><br><span style="color:var(--mu)">নাম, জিমেইল, ঠিকানা, হোয়াটসঅ্যাপ নম্বর আর Transaction ID লিখে অর্ডার জমা দিন।</span></div>
+    <div class="step"><i>৩</i><b>পণ্য পান</b><br><span style="color:var(--mu)">যাচাইয়ের পর "আমার কেনা পণ্য" এ ডাউনলোড বা কোর্সের লিংক আসবে।</span></div>
+  </div>
+  <div class="pay" id="payBadges" hidden></div>
+</section>
+
+<section id="faq"><h2>সাধারণ প্রশ্ন</h2><p class="sub">উত্তর না পেলে ইমেইলে জিজ্ঞেস করুন: foysalahamad102@gmail.com</p><div id="faqList"></div></section>
+
+<footer>
+  <div id="foot"></div>
+  <p style="margin-top:.6rem">© <span id="yr"></span> <span id="fname">Rongin Motion · রঙিন মোশন</span></p>
+</footer>
+<a class="wa" id="waBtn" href="#" target="_blank" rel="noopener" hidden>WhatsApp এ কথা বলুন</a>
+
+<dialog id="dProd"></dialog><dialog id="dPay"></dialog><dialog id="dOrd"></dialog>
+
+<script type="module">
+import {auth,db,track,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged,
+  collection,doc,getDoc,getDocs,setDoc,query,where,ADMIN_EMAIL} from './firebase-config.js';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bn=n=>Number(n).toLocaleString('bn-BD');
+const cleanNum=s=>String(s??'').replace(/01[0-9]{9}/g,'ফর্মে দেওয়া নম্বরে').replace(/\s{2,}/g,' ').trim();
+const priceHtml=p=>{const old=p.oldPrice>p.price?p.oldPrice:(p.price===499?1000:0);const off=old?Math.round((1-p.price/old)*100):0;return `<div class="price priceLine"><span>৳${bn(p.price)}</span>${old?`<span class="oldPrice">৳${bn(old)}</span><span class="offBadge">${bn(off)}% ছাড়</span>`:''}</div>`};
+const safeUrl=u=>{try{const x=new URL(String(u||''),location.href);return['https:','http:'].includes(x.protocol)?x.href:''}catch(e){return''}};
+let S={siteName:'Rongin Motion',email:'foysalahamad102@gmail.com',facebook:'https://www.facebook.com/rongin.motion',bkash:'',whatsapp:'',nagad:'',rocket:''};
+let P=[],filter='all';
+const FAQ=[
+ ['কীভাবে কিনব?','"অর্ডার করুন" চাপলেই ফর্ম খুলবে — সেখানকার নির্দেশমতো পেমেন্ট করে তথ্য দিয়ে জমা দিন।'],
+ ['কত সময়ে পণ্য পাব?','পেমেন্ট যাচাইয়ের পর সাধারণত ২৪ ঘণ্টার মধ্যে আপনার "আমার কেনা পণ্য" এ লিংক আসে।'],
+ ['সমস্যা হলে কী করব?','Transaction ID সহ foysalahamad102@gmail.com ইমেইলে জানান, দ্রুত দেখে দেওয়া হবে।']];
+
+async function init(){
+  $('#yr').textContent=new Date().getFullYear();
+  track('pageview');
+  try{const s=await getDoc(doc(db,'settings','site'));if(s.exists()){const d=s.data();Object.keys(d).forEach(k=>{if(d[k]!==''&&d[k]!=null)S[k]=d[k]})}}catch(e){}
+  if(S.siteName){document.title=S.siteName;$('#logo').textContent=S.siteName;$('#fname').textContent=S.siteName}
+  if(S.heroTitle)$('#heroTitle').textContent=cleanNum(S.heroTitle);
+  if(S.heroSub)$('#heroSub').textContent=cleanNum(S.heroSub);
+  if(S.badge)$('#badge').textContent=cleanNum(S.badge);
+  if(S.notice){$('#notice').hidden=false;$('#notice').textContent=cleanNum(S.notice)}
+  $('#chips').innerHTML=cleanNum(S.chips||'এককালীন দাম, মাসিক চার্জ নেই, যাচাইয়ের পর ডেলিভারি').split(',').map(x=>`<span>${esc(x.trim())}</span>`).join('');
+  const wa=S.whatsapp?'https://wa.me/88'+String(S.whatsapp).replace(/\D/g,''):'';
+  if(wa){$('#waBtn').href=wa;$('#waBtn').hidden=false}
+  const fb=safeUrl(S.facebook);
+  $('#foot').innerHTML=`সাহায্য: <a href="mailto:${esc(S.email)}">${esc(S.email)}</a>`+(fb?`<a href="${esc(fb)}" target="_blank" rel="noopener">Facebook পেজ</a>`:'')+(wa?`<a href="${wa}" target="_blank" rel="noopener">WhatsApp</a>`:'');
+  $('#payBadges').innerHTML='<span class="bk">বিকাশ</span><span class="ng">নগদ</span><span class="rk">রকেট</span>';
+  const fq=S.faq?S.faq.split('\n').map(l=>l.split('|')).filter(a=>a.length>1):FAQ;
+  $('#faqList').innerHTML=fq.map(a=>`<details><summary>${esc(cleanNum(a[0]))}</summary><p>${esc(cleanNum(a.slice(1).join('|')))}</p></details>`).join('');
+  try{
+    const r=await getDocs(query(collection(db,'products'),where('active','==',true)));
+    P=r.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order||0)-(b.order||0));
+  }catch(e){$('#grid').innerHTML='<div class="empty">পণ্য লোড করা যায়নি। firebase-config.js ঠিক আছে কিনা দেখুন।</div>';return}
+  $('#menu').innerHTML=P.slice(0,6).map(p=>`<a data-open="${esc(p.id)}">${esc(cleanNum(p.title))}</a>`).join('')+'<a href="#how">কেনার নিয়ম</a><a href="#faq">প্রশ্নোত্তর</a>';
+  const f=P[0];
+  $('#heroBuy').innerHTML=f?`অর্ডার করুন · ৳${bn(f.price)}`:'অর্ডার করুন · <s>৳১০০০</s> ৳৪৯৯';
+  render();
+}
+function render(){
+  const l=P.filter(p=>filter==='all'||p.type===filter);
+  $('#grid').innerHTML=l.length?l.map(p=>`<article class="card">
+   <div class="im">${safeUrl(p.image)?`<img src="${esc(safeUrl(p.image))}" alt="" loading="lazy">`:(p.type==='app'?'📱':'🎬')}</div>
+   <div class="bd"><span class="tag">${p.type==='app'?'অ্যাপ':'রেকর্ড কোর্স'}</span><h3>${esc(cleanNum(p.title))}</h3>
+   ${priceHtml(p)}
+   <button class="gold" data-buy="${esc(p.id)}">অর্ডার করুন</button></div></article>`).join(''):'<div class="empty">এই বিভাগে এখনো কোনো পণ্য নেই।</div>';
+}
+$('#tabs').onclick=e=>{const f=e.target.dataset.f;if(!f)return;filter=f;
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));render()};
+document.addEventListener('click',e=>{
+  const buy=e.target.closest('[data-buy]')?.dataset.buy;
+  if(buy){const p=P.find(x=>x.id===buy);if(p){track('buy',{pid:buy,title:p.title});if($('#dProd').open)$('#dProd').close();openOrder(p)}return}
+  const id=e.target.closest('[data-open]')?.dataset.open;if(id)openProd(id)});
+
+function openProd(id){
+  const p=P.find(x=>x.id===id);if(!p)return;
+  track('view',{pid:id,title:p.title});
+  const lines=String(p.desc||'').split('\n').filter(Boolean);
+  $('#dProd').innerHTML=`<h2>${esc(cleanNum(p.title))}</h2>
+   ${safeUrl(p.image)?`<img src="${esc(safeUrl(p.image))}" alt="" style="width:100%;border-radius:12px;margin:.6rem 0">`:''}
+   <ul>${lines.map(x=>`<li>${esc(cleanNum(x))}</li>`).join('')}</ul>
+   ${priceHtml(p)}
+   <div class="row"><button class="ghost" data-x>বন্ধ করুন</button><button class="gold" data-buy="${esc(id)}">অর্ডার করুন</button></div>`;
+  $('#dProd').showModal();
+}
+$('#dProd').onclick=e=>{if(e.target.dataset.x!==undefined)$('#dProd').close()};
+async function openOrder(p,keep){
+  p=p||P[0]||{id:'',title:'রঙিন মোশন',price:499,oldPrice:1000};
+  const u=auth.currentUser;
+  if(u&&p.id&&!keep){
+    try{const ex=await getDoc(doc(db,'orders',u.uid+'_'+p.id));
+      if(ex.exists()&&ex.data().status!=='rejected'){
+        $('#dPay').innerHTML=`<div class="orderHead"><img src="logo.png" alt=""><h2>অর্ডার আছে</h2><p>এই পণ্যের অর্ডার ইতিমধ্যে জমা আছে (${ex.data().status==='approved'?'কনফার্মড':'যাচাই চলছে'})। "আমার কেনা পণ্য" থেকে দেখুন।</p></div><div class="orderBody"><div class="row"><button class="gold" data-x>ঠিক আছে</button></div></div>`;
+        $('#dPay').showModal();return;
+      }}catch(e){}
+  }
+  const PAY='01300448147';
+  const old=p.oldPrice>p.price?p.oldPrice:(p.price===499?1000:0);
+  const off=old?Math.round((1-p.price/old)*100):0;
+  const v=keep||{}; if(!v.method)v.method='বিকাশ'; /* মাধ্যম আগেই বাছা, নম্বর সরাসরি দেখাবে */
+  $('#dPay').innerHTML=`
+  <div class="orderHead"><img src="logo.png" alt="Rongin Motion লোগো">
+    <h2>অর্ডার করুন — ${esc(cleanNum(p.title))}</h2>
+    <div class="orderPrice">${old?`<span class="oldPrice">৳${bn(old)}</span>`:''}<span class="now">৳${bn(p.price)}</span>${off?`<span class="offBadge">${bn(off)}% ছাড়</span>`:''}</div>
+    <p>পেমেন্ট করে নিচের ফর্মটি পূরণ করুন। যাচাইয়ের পর ২৪ ঘণ্টার মধ্যে পণ্য আনলক হবে।</p></div>
+  <div class="orderBody">
+  <!-- আগে লগইন বাক্স সবার ওপরে ছিল; এখন ফর্ম আগে, লগইন জমা দেওয়ার সময় -->
+  ${u?`<div class="loginBox">✅ <b>${esc(u.email)}</b> দিয়ে লগইন করা আছে — এই জিমেইলেই পণ্য আনলক হবে।</div>`:''}
+  <div class="formGrid">
+    <label>আপনার নাম *<input id="oName" autocomplete="name" placeholder="পুরো নাম" value="${esc(v.name||(u?u.displayName||'':''))}"></label>
+    <label>জিমেইল *<input id="oEmail" type="email" autocomplete="email" placeholder="you@gmail.com" value="${esc(v.email||(u?u.email||'':''))}"></label>
+    <label class="full">ঠিকানা *<textarea id="oAddr" rows="2" maxlength="300" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা">${esc(v.address||'')}</textarea></label>
+    <label>হোয়াটসঅ্যাপ নম্বর *<input id="oWa" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" value="${esc(v.whatsapp||'')}"></label>
+    <label>যে নম্বর থেকে পাঠিয়েছেন *<input id="sn" inputmode="tel" placeholder="01XXXXXXXXX" value="${esc(v.sender||'')}"></label>
+  </div>
+  <p class="payStep">১) পেমেন্ট মাধ্যম বাছুন *</p>
+  <div class="methods" id="methods">
+    ${['বিকাশ','নগদ','রকেট'].map(m=>`<label><input type="radio" name="payMethod" value="${m}"${v.method===m?' checked':''}><span>${m}</span></label>`).join('')}
+  </div>
+  <p class="payStep">২) এই নম্বরে সেন্ড মানি করুন</p>
+  <div class="payBox" id="payBox"><p><b id="payMethodName">${esc(v.method)}</b> নম্বরে <b>৳${bn(p.price)}</b> সেন্ড মানি করুন</p>
+    <div class="num" id="bkNum">${PAY}</div>
+    <button type="button" class="ghost" id="copyBk">📋 নম্বর কপি করুন</button></div>
+  <div class="trxBox"><p class="payStep" style="margin-top:0">৩) টাকা পাঠানোর পর Transaction ID এখানে লিখুন *</p>
+  <label>Transaction ID<input id="tx" placeholder="যেমন: 8N7A6D5EE7" value="${esc(v.trx||'')}"></label>
+  <p style="color:var(--mu);margin-top:.35rem">পেমেন্টের পর বিকাশ/নগদ/রকেট অ্যাপে যে Transaction ID (TrxID) আসবে, সেটাই এই ঘরে বসান।</p></div>
+  ${u?'':`<div class="loginBox">🔐 ফর্মটা এখনই পূরণ করুন — লগইন লাগবে শুধু <b>অর্ডার জমা দেওয়ার সময়</b>, যাতে পণ্যটা আপনার জিমেইলেই আনলক হয়। "অর্ডার জমা দিন" চাপলেই লগইন চাইবে, লেখা হারাবে না।</div>`}
+  <p id="er" style="color:var(--red);margin-top:.5rem"></p>
+  <div class="row"><button class="ghost" data-x>বাতিল</button><button class="gold" id="sub">অর্ডার জমা দিন</button></div>
+  </div>`;
+  if(!$('#dPay').open)$('#dPay').showModal();
+  const grab=()=>({name:$('#oName').value.trim(),email:$('#oEmail').value.trim(),address:$('#oAddr').value.trim(),
+    whatsapp:$('#oWa').value.trim(),sender:$('#sn').value.trim(),trx:$('#tx').value.trim(),
+    method:document.querySelector('input[name=payMethod]:checked')?.value||''});
+  $('#methods').onchange=()=>{const m=grab().method;$('#payMethodName').textContent=m;$('#bkNum').textContent=PAY;$('#payBox').hidden=false};
+  const lf=$('#loginInForm');
+  if(lf)lf.onclick=async()=>{const k=grab();try{await signInWithPopup(auth,new GoogleAuthProvider());openOrder(p,k)}catch(e){$('#er').textContent='লগইন হয়নি, আবার চেষ্টা করুন।'}};
+  $('#sub').onclick=async()=>{
+    const k=grab(),er=$('#er');
+    if(k.name.length<2){er.textContent='আপনার নাম লিখুন।';return}
+    if(!/^[^\s@]+@gmail\.com$/i.test(k.email)){er.textContent='সঠিক জিমেইল ঠিকানা লিখুন।';return}
+    if(k.address.length<5){er.textContent='আপনার ঠিকানা লিখুন।';return}
+    if(!/^01\d{9}$/.test(k.whatsapp)){er.textContent='সঠিক ১১ ডিজিটের হোয়াটসঅ্যাপ নম্বর দিন।';return}
+    if(!k.method){er.textContent='আগে বিকাশ, নগদ বা রকেট বাছুন — বাছলেই নম্বর দেখাবে, সেখানে টাকা পাঠিয়ে Transaction ID লিখুন।';return}
+    if(!/^01\d{9}$/.test(k.sender)){er.textContent='যে নম্বর থেকে পাঠিয়েছেন, তার সঠিক ১১ ডিজিটের নম্বর দিন।';return}
+    if(k.trx.length<6){er.textContent='Transaction ID লিখুন।';return}
+    let user=auth.currentUser;
+    if(!user){er.textContent='অর্ডার জমা দিতে এখন জিমেইল দিয়ে লগইন করুন…';
+      try{await signInWithPopup(auth,new GoogleAuthProvider());user=auth.currentUser}catch(e){}
+      if(!user){er.textContent='লগইন হয়নি — অর্ডার জমা দিতে জিমেইল দিয়ে লগইন লাগবে, আবার "অর্ডার জমা দিন" চাপুন।';return}
+      er.textContent=''}
+    if(user.email.toLowerCase()!==k.email.toLowerCase()){er.textContent='ফর্মের জিমেইল আর লগইন করা জিমেইল একই হতে হবে — পণ্য লগইন করা জিমেইলেই আনলক হবে।';return}
+    const prod=p.id?p:P[0];
+    if(!prod||!prod.id){er.textContent='পণ্যটি এখনো চালু হয়নি, তাই অর্ডার জমা নেওয়া যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।';return}
+    $('#sub').disabled=true;$('#sub').textContent='জমা হচ্ছে…';
+    try{
+      const ex=await getDoc(doc(db,'orders',user.uid+'_'+prod.id));
+      if(ex.exists()&&ex.data().status!=='rejected'){er.textContent='এই পণ্যের অর্ডার ইতিমধ্যে জমা আছে — "আমার কেনা পণ্য" থেকে দেখুন।';$('#sub').disabled=false;$('#sub').textContent='অর্ডার জমা দিন';return}
+      await setDoc(doc(db,'orders',user.uid+'_'+prod.id),{uid:user.uid,email:user.email,name:k.name,address:k.address,whatsapp:k.whatsapp,pid:prod.id,title:prod.title,price:prod.price,method:k.method,sender:k.sender,trx:k.trx,status:'pending',ts:Date.now()});
+      track('order',{pid:prod.id,title:prod.title});
+      const waMsg=encodeURIComponent(`আসসালামু আলাইকুম, আমি ${k.name}। রঙিন মোশন অ্যাপের অর্ডার জমা দিয়েছি।\nপেমেন্ট মাধ্যম: ${k.method}\nটাকা: ৳${prod.price}\nTransaction ID: ${k.trx}\nজিমেইল: ${k.email}`);
+      $('#dPay').innerHTML=`<div class="orderHead"><img src="logo.png" alt=""><h2>অর্ডার জমা হয়েছে ✅</h2><p>আপনার অর্ডার অ্যাডমিন প্যানেলে পৌঁছে গেছে। পেমেন্ট যাচাই হলেই "আমার কেনা পণ্য" থেকে ডাউনলোড লিংক পাবেন।</p><p>দ্রুত যাচাইয়ের জন্য নিচের বাটনে একবার চাপ দিয়ে হোয়াটসঅ্যাপে জানিয়ে দিন — মেসেজটা তৈরি করা আছে, শুধু পাঠালেই হবে।</p></div><div class="orderBody"><div class="row"><a class="gold" style="display:inline-block;text-align:center;text-decoration:none;padding:.8rem 1.2rem;border-radius:12px;font-weight:800;background:#25D366;color:#06281a" href="https://wa.me/88${PAY}?text=${waMsg}" target="_blank" rel="noopener">💬 হোয়াটসঅ্যাপে জানান</a><button class="ghost" data-x>ঠিক আছে</button></div></div>`;
+    }catch(err){$('#sub').disabled=false;$('#sub').textContent='অর্ডার জমা দিন';er.textContent='জমা দেওয়া যায়নি, আবার চেষ্টা করুন।'}
+  };
+}
+$('#dPay').onclick=e=>{if(e.target.dataset.x!==undefined)$('#dPay').close()};
+
+$('#myOrders').onclick=async()=>{
+  const u=auth.currentUser;if(!u)return;
+  $('#dOrd').innerHTML='<h2>আমার কেনা পণ্য</h2><div id="ol">লোড হচ্ছে…</div><div class="row"><button data-x>বন্ধ করুন</button></div>';
+  $('#dOrd').showModal();
+  const r=await getDocs(query(collection(db,'orders'),where('uid','==',u.uid)));
+  const L=r.docs.map(d=>d.data()).sort((a,b)=>b.ts-a.ts);let h='';
+  for(const o of L){
+    let link='';
+    if(o.status==='approved'){try{const s=await getDoc(doc(db,'secrets',o.pid));if(s.exists()&&safeUrl(s.data().url))link=`<div class="box"><a href="${esc(safeUrl(s.data().url))}" target="_blank" rel="noopener"><b>ডাউনলোড / কোর্স খুলুন</b></a>${s.data().note?'<br>'+esc(s.data().note):''}</div>`}catch(e){}}
+    h+=`<div class="ord"><b>${esc(o.title)}</b> <span class="st ${['pending','approved','rejected'].includes(o.status)?o.status:'pending'}">${{pending:'যাচাই চলছে',approved:'কনফার্মড',rejected:'বাতিল'}[o.status]}</span>${link}${o.status==='rejected'?'<br><small style="color:var(--mu)">ট্রানজ্যাকশন মেলেনি। পণ্যটি আবার অর্ডার করুন।</small>':''}</div>`;
+  }
+  $('#ol').innerHTML=h||'<div class="empty">এখনো কোনো অর্ডার নেই।</div>';
+};
+$('#dOrd').onclick=e=>{if(e.target.dataset.x!==undefined)$('#dOrd').close()};
+
+$('#loginBtn').onclick=async()=>{if(auth.currentUser){await signOut(auth);return}try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){}};
+onAuthStateChanged(auth,u=>{
+  $('#loginBtn').textContent=u?'লগআউট':'লগইন';
+  $('#myOrders').hidden=!u;
+  $('#adminLink').hidden=!(u&&u.email===ADMIN_EMAIL);
+  if(u)setDoc(doc(db,'users',u.uid),{uid:u.uid,email:u.email,name:u.displayName||'',photo:u.photoURL||'',lastLogin:Date.now()},{merge:true}).catch(()=>{});
+});
+$('#heroBuy').onclick=()=>openOrder(P[0]);
+$('#priceBuy').onclick=()=>openOrder(P[0]);
+init();
+</script>
+
+<script>
+// design-upgrade: Rongin Motion panel (separate from Firebase logic)
+(function(){
+var APP={n:'রঙিন মোশন',d:'বাংলায় কার্টুন ভিডিও বানানোর অ্যাপ — JSON পেস্টে এক চাপে ভিডিও, কম্পিউটার ছাড়াই ফোনে।',f:['⚡ JSON পেস্ট করলেই এক চাপে ভিডিও তৈরি','✍️ বিষয় লিখলে AI নিজে JSON বানিয়ে দেয়','🎭 ২D কার্টুন চরিত্র ও দৃশ্য','🎬 ৮৩ টেমপ্লেট ও থিম ভিডিও','✨ Look বেছে রং ও ডিজাইনের ধাঁচ বদলান','🎙️ AI ভয়েস ও ভয়েস সিঙ্ক','📺 HD MP4 এক্সপোর্ট, গ্যালারিতে সেভ','📦 Stock আইকন ও Background','💾 প্রজেক্ট সেভ করে পরে আবার খুলুন','🔑 লাইসেন্স key দিয়ে অ্যাপ চালু']};
+var panel=document.getElementById('appPanel');
+panel.innerHTML='<h3>'+APP.n+'</h3><p style="color:var(--mu)">'+APP.d+'</p><ul>'+APP.f.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
+document.addEventListener('click',function(e){
+ if(e.target.id!=='copyBk')return;var cb=e.target;
+ var t=document.getElementById('bkNum').textContent;
+ function done(){cb.textContent='কপি হয়েছে ✓';setTimeout(function(){cb.textContent='📋 নম্বর কপি করুন'},2000)}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){fallback()});
+ else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');done()}catch(e){cb.textContent=t}ta.remove()}});
+})();
+</script>
+
+<script>
+(function(){
+var d=document.getElementById('dShot'),im=document.getElementById('dShotImg');
+document.querySelectorAll('[data-shot]').forEach(function(b){
+ b.onclick=function(){im.src=b.getAttribute('data-shot');im.alt=b.getAttribute('data-cap')||'';
+  if(d.showModal)d.showModal();else window.open(im.src,'_blank');};
+});
+document.getElementById('dShotClose').onclick=function(){d.close();};
+d.addEventListener('click',function(e){if(e.target===d)d.close();});
+})();
+</script>
+</body>
+</html>
