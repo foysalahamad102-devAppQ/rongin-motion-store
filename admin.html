@@ -69,6 +69,8 @@ const dt=t=>t?new Date(t).toLocaleString('bn-BD',{dateStyle:'medium',timeStyle:'
 let P=[],O=[],U=[],E=[],D=[],tab='dash';
 /* আগের: const DL_LABEL={windows:'Windows',mac:'Mac',linux:'Linux'}; — windows মানেই এখন 64-bit, windows32 আলাদা */
 const DL_LABEL={windows:'Windows 64-bit',windows32:'Windows 32-bit',mac:'Mac',linux:'Linux'};
+const DL_APP='Rongin Motion';
+const dlName=r=>`${r.app||DL_APP} — ${DL_LABEL[r.platform]||r.platform}`;
 const DEFAULT_DL='https://github.com/foysalahamad102-devAppQ/rongin-motion-desktop/actions/runs/49125928189';
 
 $('#login').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(()=>{});
@@ -173,12 +175,12 @@ async function dl(){
     try{const sec=await getDoc(doc(db,'secrets','dl_'+p));urls[p]=sec.exists()?(sec.data().url||''):''}catch(e){urls[p]=''}
   }
   /* আগের f: সব ঘরে DEFAULT_DL বসতো — windows32 ঘরে ওটা (64-bit বিল্ডের লিংক) বসানো যাবে না, খালি থাকবে */
-  const f=p=>`<label>${DL_LABEL[p]} ডাউনলোড লিংক (শুধু অনুমোদিত ইউজার পাবে)<input id="dl_${p}" value="${esc(urls[p]||(p==='windows32'?'':DEFAULT_DL))}"${p==='windows32'?' placeholder="32-bit ইনস্টলারের সরাসরি ফাইল লিংক বসান"':''}></label>`;
+  const f=p=>`<label>${DL_APP} — ${DL_LABEL[p]} ডাউনলোড লিংক (শুধু অনুমোদিত ইউজার পাবে)<input id="dl_${p}" value="${esc(urls[p]||(p==='windows32'?'':DEFAULT_DL))}"${p==='windows32'?' placeholder="32-bit ইনস্টলারের সরাসরি ফাইল লিংক বসান"':''}></label>`;
   $('#main').innerHTML=`<h3>ডাউনলোড লিংক</h3>${f('windows')}${f('windows32')}${f('mac')}${f('linux')}
   <div class="row"><button id="dlSave">লিংক সেভ করুন</button></div>
-  <p style="color:var(--mu);margin:.4rem 0 1rem">সাইটে ডাউনলোড বাটনে চাপ দিলে ইউজারের Gmail-সহ নিচে অনুরোধ আসবে। Approve করলে ওই ইউজার ওই ভার্সন ডাউনলোড করতে পারবে।</p>
-  <h3>ডাউনলোডের অনুরোধ</h3>`+tbl(['সময়','ইউজার','ভার্সন','স্ট্যাটাস',''],
-   D.map(r=>`<tr><td>${dt(r.ts)}</td><td>${esc(r.name)}<br>${esc(r.email)}</td><td>${esc(DL_LABEL[r.platform]||r.platform)}</td>
+  <p style="color:var(--mu);margin:.4rem 0 1rem">সাইটে ডাউনলোড বাটনে চাপ দিলে ইউজারের Gmail-সহ নিচে অনুরোধ আসবে। প্রতিটি অনুরোধে অ্যাপের নাম ও ভার্সন আলাদা করে দেখানো হয়েছে। Approve করলে ওই ইউজার ওই অ্যাপের ওই ভার্সনই ডাউনলোড করতে পারবে।</p>
+  <h3>ডাউনলোডের অনুরোধ</h3>`+tbl(['সময়','ইউজার','অ্যাপ / ভার্সন','স্ট্যাটাস',''],
+   D.map(r=>`<tr><td>${dt(r.ts)}</td><td>${esc(r.name)}<br>${esc(r.email)}</td><td><b>${esc(dlName(r))}</b></td>
    <td><span class="st ${['pending','approved','rejected'].includes(r.status)?r.status:'pending'}">${{pending:'অপেক্ষায়',approved:'অনুমোদন হয়েছে',rejected:'বাতিল'}[r.status]}</span></td>
    <td>${r.status!=='approved'?`<button data-dla="${esc(r.id)}">Approve</button> `:''}${r.status!=='rejected'?`<button class="red" data-dlr="${esc(r.id)}">Reject</button>`:''}</td></tr>`));
   $('#dlSave').onclick=async()=>{

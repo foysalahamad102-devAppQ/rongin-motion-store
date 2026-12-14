@@ -515,6 +515,7 @@ $('#dPay').onclick=e=>{if(e.target.dataset.x!==undefined)$('#dPay').close()};
    -> অ্যাডমিন Approve করলে secrets/dl_<platform> থেকে লিংক খোলে */
 /* আগের: const DL_LABEL={windows:'Windows',mac:'Mac',linux:'Linux'}; — windows মানেই এখন 64-bit, windows32 আলাদা */
 const DL_LABEL={windows:'Windows 64-bit',windows32:'Windows 32-bit',mac:'Mac',linux:'Linux'};
+const DL_APP='Rongin Motion';
 const dlMsg=t=>{$('#dlMsg').textContent=t||''};
 function dlState(platform,text){const el=document.querySelector(`[data-dl-state="${platform}"]`);if(el)el.textContent=text||''}
 async function refreshDl(u){
@@ -579,9 +580,9 @@ document.querySelectorAll('[data-dl]').forEach(btn=>{
         if(st==='pending'){dlState(platform,'⏳ অনুমোদনের অপেক্ষায় আছে');
           dlMsg('⏳ আপনার অনুরোধ আগেই অ্যাডমিন প্যানেলে গেছে ('+u.email+') — অনুমোদনের অপেক্ষায় আছে। অনুমোদন হলে এই বাটনে আবার চাপ দিলেই ডাউনলোড হবে।');return}
         /* rejected হলে আবার অনুরোধ: decidedAt থাকলেও rules এখন মানে (ঐচ্ছিক ফিল্ড) */
-        await updateDoc(ref,{status:'pending',ts:Date.now(),name:u.displayName||''});
+        await updateDoc(ref,{status:'pending',ts:Date.now(),name:u.displayName||'',app:DL_APP});
       }else{
-        await setDoc(ref,{uid:u.uid,email:u.email,name:u.displayName||'',platform,status:'pending',ts:Date.now()});
+        await setDoc(ref,{uid:u.uid,email:u.email,name:u.displayName||'',app:DL_APP,platform,status:'pending',ts:Date.now()});
       }
       dlState(platform,'⏳ অনুমোদনের অপেক্ষায় আছে');
       dlMsg('✅ '+label+' ডাউনলোডের অনুরোধ অ্যাডমিন প্যানেলে পাঠানো হয়েছে — আপনার জিমেইল: '+u.email+'। অ্যাডমিন অনুমোদন দিলে এই বাটনে আবার চাপ দিলেই ডাউনলোড করতে পারবেন।');
@@ -611,7 +612,7 @@ $('#myOrders').onclick=async()=>{
         let link='';
         if(r.status==='approved'){try{const sec=await getDoc(doc(db,'secrets','dl_'+r.platform));
           if(sec.exists()&&safeUrl(sec.data().url)&&!/\/actions\/runs\//.test(safeUrl(sec.data().url)))link=`<div class="box"><a href="${esc(safeUrl(sec.data().url))}" download rel="noopener"><b>${esc(DL_LABEL[r.platform]||r.platform)} ডাউনলোড করুন</b></a></div>`}catch(e){}}
-        h+=`<div class="ord"><b>${esc(DL_LABEL[r.platform]||r.platform)} ভার্সন</b> <span class="st ${['pending','approved','rejected'].includes(r.status)?r.status:'pending'}">${{pending:'অনুমোদনের অপেক্ষায়',approved:'অনুমোদন হয়েছে',rejected:'বাতিল'}[r.status]}</span>${link}</div>`;
+        h+=`<div class="ord"><b>${esc(r.app||DL_APP)} — ${esc(DL_LABEL[r.platform]||r.platform)} ভার্সন</b> <span class="st ${['pending','approved','rejected'].includes(r.status)?r.status:'pending'}">${{pending:'অনুমোদনের অপেক্ষায়',approved:'অনুমোদন হয়েছে',rejected:'বাতিল'}[r.status]}</span>${link}</div>`;
       }
     }
   }catch(e){}
