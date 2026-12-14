@@ -568,14 +568,14 @@ document.querySelectorAll('[data-dl]').forEach(btn=>{
       }
       track('download',{title:label});
       const ref=doc(db,'downloadRequests',u.uid+'_'+platform);
-      const ex=await getDoc(ref);
-      if(ex.exists()){
+      let ex=null;try{ex=await getDoc(ref)}catch(e){ex=null} /* আগের: const ex=await getDoc(ref); — ডক না থাকলে rules-এ আটকে অনুরোধ যেত না */
+      if(ex&&ex.exists()){
         const st=ex.data().status;
         if(st==='approved'){dlState(platform,'✅ অনুমোদন হয়েছে — বাটনে চাপ দিলেই ডাউনলোড হবে');
           await openApprovedDownload(u,platform);return}
         if(st==='pending'){dlState(platform,'⏳ অনুমোদনের অপেক্ষায় আছে');
           dlMsg('⏳ আপনার অনুরোধ আগেই অ্যাডমিন প্যানেলে গেছে ('+u.email+') — অনুমোদনের অপেক্ষায় আছে। অনুমোদন হলে এই বাটনে আবার চাপ দিলেই ডাউনলোড হবে।');return}
-        /* rejected হলে আবার অনুরোধ পাঠানো যাবে (updateDoc: decidedAt মুছবে না, rules মিলবে) */
+        /* rejected হলে আবার অনুরোধ: decidedAt থাকলেও rules এখন মানে (ঐচ্ছিক ফিল্ড) */
         await updateDoc(ref,{status:'pending',ts:Date.now(),name:u.displayName||''});
       }else{
         await setDoc(ref,{uid:u.uid,email:u.email,name:u.displayName||'',platform,status:'pending',ts:Date.now()});
