@@ -396,6 +396,8 @@ async function init(){
   try{
     const r=await getDocs(query(collection(db,'products'),where('active','==',true)));
     P=r.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order||0)-(b.order||0));
+    /* Foysal 2026-12-15: শুধু একটাই প্যাকেজ — সব অ্যাপ একসাথে ৪৯৯/- ; বাকি পণ্য অর্ডারে দেখাবে না */
+    P=P.filter(x=>/সব অ্যাপ/.test(x.title||'')).slice(0,1).length?P.filter(x=>/সব অ্যাপ/.test(x.title||'')).slice(0,1):P.slice(0,1);
   }catch(e){$('#grid').innerHTML='<div class="empty">পণ্য লোড করা যায়নি। firebase-config.js ঠিক আছে কিনা দেখুন।</div>';return}
   $('#menu').innerHTML=P.slice(0,6).map(p=>`<a data-open="${esc(p.id)}">${esc(cleanNum(p.title))}</a>`).join('')+'<a href="#how">কেনার নিয়ম</a><a href="#faq">প্রশ্নোত্তর</a>';
   const f=P[0];
@@ -452,6 +454,8 @@ async function openOrder(p,keep){
   <!-- আগে লগইন বাক্স সবার ওপরে ছিল; এখন ফর্ম আগে, লগইন জমা দেওয়ার সময় -->
   ${u?`<div class="loginBox">✅ <b>${esc(u.email)}</b> দিয়ে লগইন করা আছে — এই জিমেইলেই পণ্য আনলক হবে।</div>`:''}
   <div class="formGrid">
+    <label class="full">প্যাকেজ<select id="oPkg"><option selected>সব অ্যাপ একসাথে ৪৯৯/-</option></select></label>
+  
     <label>আপনার নাম *<input id="oName" autocomplete="name" placeholder="পুরো নাম" value="${esc(v.name||(u?u.displayName||'':''))}"></label>
     <label>জিমেইল *<input id="oEmail" type="email" autocomplete="email" placeholder="you@gmail.com" value="${esc(v.email||(u?u.email||'':''))}"></label>
     <label class="full">ঠিকানা *<textarea id="oAddr" rows="2" maxlength="300" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা">${esc(v.address||'')}</textarea></label>
